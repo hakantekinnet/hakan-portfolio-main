@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Welcome on Hakan Tekin | DevOps Developer</title>
+		<link>//localhost:1313/tags/welcome/</link>
+		<description>Recent content in Welcome on Hakan Tekin | DevOps Developer</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 14 Dec 2024 10:00:00 +0300</lastBuildDate>
+		
+			<atom:link href="//localhost:1313/tags/welcome/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Hello World</title>
+				<link>//localhost:1313/posts/hello-world/</link>
+				<pubDate>Sat, 14 Dec 2024 10:00:00 +0300</pubDate>
+				<guid>//localhost:1313/posts/hello-world/</guid>
+				<description>&lt;p&gt;Welcome to my new portfolio site! This is a sample blog post.&lt;/p&gt;&#xA;&lt;p&gt;I built this site using &lt;strong&gt;Hugo&lt;/strong&gt; and &lt;strong&gt;TailwindCSS&lt;/strong&gt;. It&amp;rsquo;s super fast and easy to customize.&lt;/p&gt;&#xA;&lt;h2 id=&#34;features&#34;&gt;Features&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Fast static site generation&lt;/li&gt;&#xA;&lt;li&gt;Modern styling with Tailwind&lt;/li&gt;&#xA;&lt;li&gt;Integrated Decap CMS for content management&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+			</item>
+	</channel>
+</rss>

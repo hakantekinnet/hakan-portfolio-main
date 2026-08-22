@@ -1,0 +1,52 @@
+{{ define "main" }}
+<section class="pt-32 pb-24 bg-slate-50 dark:bg-slate-950 min-h-screen">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-16">
+            <h1 class="text-5xl font-black text-gray-900 dark:text-white mb-4">
+                {{ if eq .Section "projects" }}
+                My Projects
+                {{ else if eq .Section "posts" }}
+                Latest Writings
+                {{ else }}
+                {{ .Title }}
+                {{ end }}
+            </h1>
+            <p class="text-xl text-gray-500 dark:text-gray-400">
+                Found {{ len .Pages }} {{ if eq .Section "projects" }}projects{{ else }}articles{{ end }}.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {{ range .RegularPages }}
+            <a href="{{ .Permalink }}"
+                class="group block bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition border border-slate-100 dark:border-slate-800">
+
+                <div class="h-64 overflow-hidden bg-gray-200 dark:bg-gray-800 relative">
+                    {{ if .Params.image }}
+                    <img src="{{ .Params.image }}"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    {{ else }}
+                    <div class="absolute inset-0 flex items-center justify-center text-gray-400 font-bold">No Image
+                    </div>
+                    {{ end }}
+                </div>
+
+                <div class="p-8">
+                    <h3
+                        class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 transition">
+                        {{ .Title }}
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 line-clamp-3 mb-4">
+                        {{ .Summary | default .Content | truncate 100 }}
+                    </p>
+                    <span class="text-blue-600 font-bold text-sm uppercase tracking-wide">View Case Study &rarr;</span>
+                </div>
+            </a>
+            {{ end }}
+
+        </div>
+    </div>
+</section>
+{{ end }}

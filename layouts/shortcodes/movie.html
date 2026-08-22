@@ -1,0 +1,8 @@
+<a href="{{ .Get "link" }}" target="_blank" class="inline-block relative group w-36 h-56 m-2 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-800">
+  <img src="{{ .Get "img" }}" alt="{{ .Get "title" }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+  <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+  <div class="absolute bottom-0 left-0 w-full p-2 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+    <span class="block text-white text-xs font-bold truncate">{{ .Get "title" }}</span>
+    <span class="block text-green-400 text-[10px] font-semibold mt-1">View ↗</span>
+  </div>
+</a>

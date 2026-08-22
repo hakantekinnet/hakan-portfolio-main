@@ -1,0 +1,150 @@
+{{ define "main" }}
+
+<div id="progress-container" class="fixed top-0 left-0 h-1 bg-transparent z-50 w-full">
+    <div id="progress-bar" class="h-full bg-blue-600 w-0 transition-all duration-100"></div>
+</div>
+
+<article class="pt-32 pb-24 bg-slate-50 dark:bg-slate-900 transition-colors duration-300 min-h-screen">
+    <div class="max-w-4xl mx-auto px-6">
+
+        <header class="text-center mb-12" data-aos="fade-down">
+            <div
+                class="flex justify-center gap-4 mb-4 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                <span class="text-blue-600 dark:text-blue-400">
+                    {{ if eq .Section "projects" }}Project{{ else }}Blog Post{{ end }}
+                </span>
+                <span>•</span>
+                <span>{{ .ReadingTime }} min read</span>
+                <span>•</span>
+                <span>{{ .Date.Format "Jan 02, 2006" }}</span>
+            </div>
+
+            <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
+                {{ .Title }}
+            </h1>
+
+            <p class="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto italic">
+                {{ .Params.summary }}
+            </p>
+        </header>
+
+        {{ if .Params.image }}
+        <div class="rounded-3xl overflow-hidden shadow-2xl mb-12 border border-slate-200 dark:border-slate-700"
+            data-aos="zoom-in">
+            <img src="{{ .Params.image }}" alt="{{ .Title }}" class="w-full object-cover">
+        </div>
+        {{ end }}
+
+        <div class="prose prose-lg dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed"
+            data-aos="fade-up">
+            {{ .Content }}
+        </div>
+
+        <footer class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800" data-aos="fade-up">
+            {{ if .Params.tags }}
+            <div class="flex flex-wrap gap-2 mb-8 justify-center md:justify-start">
+                {{ range .Params.tags }}
+                <span
+                    class="px-3 py-1 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold rounded-full">#{{
+                    . }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+
+            <div class="flex justify-center mt-8">
+                <a href="{{ if eq .Section " projects" }}/projects/{{ else }}/posts/{{ end }}"
+                    class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-full hover:scale-105 transition transform shadow-lg">
+                    &larr; Back to List
+                </a>
+            </div>
+        </footer>
+
+    </div>
+</article>
+
+<script>
+    // Simple Scroll Progress Logic
+    window.addEventListener("scroll", function () {
+        let scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (scrollTop / scrollHeight) * 100;
+        document.getElementById("progress-bar").style.width = scrolled + "%";
+    });
+</script>
+
+<style>
+    .prose h1,
+    .prose h2,
+    .prose h3 {
+        color: inherit;
+        font-weight: 800;
+        margin-top: 2em;
+        margin-bottom: 0.5em;
+    }
+
+    .prose h1 {
+        font-size: 2.25rem;
+    }
+
+    .prose h2 {
+        font-size: 1.875rem;
+    }
+
+    .prose h3 {
+        font-size: 1.5rem;
+    }
+
+    .prose p {
+        margin-bottom: 1.5em;
+        line-height: 1.8;
+    }
+
+    .prose ul {
+        list-style-type: disc;
+        padding-left: 1.5em;
+        margin-bottom: 1.5em;
+    }
+
+    .prose a {
+        color: #3b82f6;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    .prose img {
+        border-radius: 1rem;
+        margin: 2rem 0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .prose code {
+        background: #f1f5f9;
+        padding: 0.2em 0.4em;
+        rounded: 0.25rem;
+        font-size: 0.875em;
+        color: #ef4444;
+    }
+
+    .dark .prose code {
+        background: #1e293b;
+        color: #fca5a5;
+    }
+
+    .prose pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 1.5rem;
+        rounded-xl;
+        overflow-x: auto;
+        margin-bottom: 2rem;
+    }
+
+    .prose blockquote {
+        border-left: 4px solid #3b82f6;
+        padding-left: 1rem;
+        font-style: italic;
+        opacity: 0.8;
+    }
+</style>
+
+{{ end }}

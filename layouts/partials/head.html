@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Site Verification (Hardcoded) -->
+<meta name="google-site-verification" content="xkM03qpS2gW5c5stCo2Wq3P9kAtm9XmeJQPrAEOoj-I" />
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                colors: {
+                    slate: {
+                        850: '#151e2e',
+                        900: '#0f172a',
+                        950: '#020617',
+                    }
+                }
+            }
+        }
+    }
+</script>
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<link rel="icon" href="/favicon.svg?v=99" type="image/svg+xml">

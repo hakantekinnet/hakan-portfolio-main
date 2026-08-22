@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta name="google-site-verification" content="xkM03qpS2gW5c5stCo2Wq3P9kAtm9XmeJQPrAEOoj-I" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hakan Tekin | DevOps Developer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: { 850: '#151e2e', 900: '#0f172a', 950: '#020617' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body
+    class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors duration-300 flex flex-col min-h-screen">
+    <header
+    class="fixed w-full top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+        <a href="/" class="text-2xl font-black text-slate-900 dark:text-white tracking-tighter">
+            HAKAN<span class="text-blue-600">.</span>
+        </a>
+
+        
+        <div class="hidden md:flex items-center gap-8">
+            <nav class="flex items-center gap-8">
+                
+                <a href="/"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                    Home
+                </a>
+                
+                <a href="/projects/"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                    Projects
+                </a>
+                
+                <a href="/posts/"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                    Blog
+                </a>
+                
+                <a href="/#contact"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                    Contact
+                </a>
+                
+                <a href="/social-media/"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                    Socials
+                </a>
+                
+                <a href="/about/"
+                    class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                    About
+                </a>
+                
+            </nav>
+
+            <button id="theme-toggle"
+                class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition focus:outline-none">
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                        fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+            </button>
+        </div>
+
+        
+        <button id="mobile-menu-btn" class="md:hidden text-slate-900 dark:text-white focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+        </button>
+    </div>
+
+    
+    <div id="mobile-menu"
+        class="hidden md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
+        <nav class="flex flex-col p-6 space-y-4">
+            
+            <a href="/"
+                class="text-lg font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                Home
+            </a>
+            
+            <a href="/projects/"
+                class="text-lg font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                Projects
+            </a>
+            
+            <a href="/posts/"
+                class="text-lg font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                Blog
+            </a>
+            
+            <a href="/#contact"
+                class="text-lg font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                Contact
+            </a>
+            
+            <a href="/social-media/"
+                class="text-lg font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                Socials
+            </a>
+            
+            <a href="/about/"
+                class="text-lg font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-500 uppercase tracking-wide transition">
+                About
+            </a>
+            
+        </nav>
+    </div>
+
+    <script>
+        
+        var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        var themeToggleBtn = document.getElementById('theme-toggle');
+
+        themeToggleBtn.addEventListener('click', function () {
+            
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            
+            if (localStorage.theme === 'dark') {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
+
+        
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</header>
+    <main class="flex-grow">
+        
+
+/* Screen reflection shine */
+.screen-shine {
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%);
+}
+</style>
+
+<section
+    class="bg-[#0B1120] text-white min-h-screen font-sans overflow-x-hidden selection:bg-pink-500 selection:text-white">
+
+    <div class="max-w-4xl mx-auto px-6 pt-32 pb-16 text-center">
+        <span class="text-blue-500 font-bold tracking-widest text-xs uppercase mb-4 block">
+            Social Media Management
+        </span>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+            Building Brands, <br>
+            <span class="text-slate-100">Growing Communities.</span>
+        </h1>
+        <p class="text-slate-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+            I build digital ecosystems. From content strategy to community engagement, I help brands grow.
+        </p>
+        <a href="mailto:contact@hakantekin.net"
+            class="inline-block bg-white text-slate-900 font-bold py-3 px-8 rounded-full hover:scale-105 transition transform shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+            Work With Me
+        </a>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+                class="bg-[#151e2e] p-8 rounded-3xl border border-white/5 hover:border-blue-500/50 transition duration-500 hover:-translate-y-2">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-lg">🚀
+                </div>
+                <h3 class="text-xl font-bold mb-2">Growth Strategy</h3>
+                <p class="text-slate-400 text-sm">Data-driven tactics to increase followers organically.</p>
+            </div>
+            <div
+                class="bg-[#151e2e] p-8 rounded-3xl border border-white/5 hover:border-pink-500/50 transition duration-500 hover:-translate-y-2">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-lg">🎨
+                </div>
+                <h3 class="text-xl font-bold mb-2">Content Creation</h3>
+                <p class="text-slate-400 text-sm">High-quality visuals and Reels editing that captures attention.</p>
+            </div>
+            <div
+                class="bg-[#151e2e] p-8 rounded-3xl border border-white/5 hover:border-yellow-500/50 transition duration-500 hover:-translate-y-2">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-lg">🤝
+                </div>
+                <h3 class="text-xl font-bold mb-2">Management</h3>
+                <p class="text-slate-400 text-sm">Full account management and community moderation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-[#151e2e] py-24 relative overflow-hidden border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between relative z-10">
+
+            <div class="md:w-1/2 text-left mb-20 md:mb-0">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    See the work live on <br>
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500">Instagram.</span>
+                </h2>
+                <p class="text-slate-400 mb-8 max-w-md">
+                    Explore the curated feed, Stories strategies, and community engagement happening daily on the
+                    account.
+                </p>
+                <a href="https://instagram.com/ayvalik" target="_blank"
+                    class="inline-flex items-center bg-white text-slate-900 font-bold py-3 px-6 rounded-xl hover:bg-slate-200 transition">
+                    Open @ayvalik
+                </a>
+            </div>
+
+            <div class="md:w-1/2 flex justify-center relative">
+
+                <div
+                    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-tr from-purple-600 to-pink-600 blur-[100px] opacity-40 rounded-full w-80 h-80 pointer-events-none">
+                </div>
+
+                <div class="relative z-20">
+                    <div
+                        class="relative group mx-auto w-64 h-[500px] bg-black rounded-[3rem] border-8 border-black shadow-2xl transition-transform duration-500 hover:scale-105 perspective-1000 transform-gpu">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 h-6 w-32 bg-black rounded-b-xl z-20"></div>
+
+                        <div class="overflow-hidden w-full h-full rounded-[2.5rem] bg-gray-800 relative">
+                            
+                            <img src="//localhost:1313/images/ayvalik-ss.jpg" alt="Social App"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+    </main>
+    
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic',
+        });
+    </script>
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden style="display:none">
+        <input type="text" name="name" />
+        <input type="email" name="email" />
+        <textarea name="message"></textarea>
+    </form>
+</body>
+
+</html>
